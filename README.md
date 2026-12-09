@@ -26,3 +26,16 @@ An end-to-end machine learning web application built with **Python**, **scikit-l
 ├── customer_churn_pipeline.joblib     # Serialized preprocessing + ML model pipeline
 ├── requirements.txt                   # Project dependencies
 └── README.md                          # Project documentation
+
+---
+
+## 🚀 Run Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/amnaghafar976-code/customer-churn-prediction.git](https://github.com/amnaghafar976-code/customer-churn-prediction.git)
+   cd customer-churn-prediction
+Install dependencies:
+pip install -r requirements.txt
+Launch the Streamlit app:
+streamlit run app.py
