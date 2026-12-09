@@ -1,8 +1,17 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
 from pathlib import Path
+import sklearn.compose._column_transformer as ct
+from sklearn.impute import SimpleImputer
+
+if not hasattr(ct, '_RemainderColsList'):
+    class _RemainderColsList(list):
+        pass
+    ct._RemainderColsList = _RemainderColsList
+
+if not hasattr(SimpleImputer, '_fill_dtype'):
+    SimpleImputer._fill_dtype = property(lambda self: self.statistics_.dtype)
 
 # -------------------------------
 # Page Configuration
@@ -12,19 +21,6 @@ st.set_page_config(
     page_icon="📊",
     layout="centered"
 )
-import sklearn.compose._column_transformer as ct
-
-if not hasattr(ct, '_RemainderColsList'):
-    class _RemainderColsList(list):
-        pass
-    ct._RemainderColsList = _RemainderColsList
-
-import sklearn.compose._column_transformer as ct
-
-if not hasattr(ct, '_RemainderColsList'):
-    class _RemainderColsList(list):
-        pass
-    ct._RemainderColsList = _RemainderColsList
 
 # -------------------------------
 # Load Trained Model
